@@ -1,10 +1,12 @@
 package com.example.autoloan.domain;
 
+import org.springframework.stereotype.Component;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
-
+@Component
 public class DifferentialCalculator implements LoanCalculator {
     @Override
     public PaymentType supports() {
