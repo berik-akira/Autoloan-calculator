@@ -17,3 +17,6 @@ Cлои: domain / dto / service / web
 
 Тесты
 mvn test — что покрыто (доменные тесты, @WebMvcTest, @SpringBootTest)
+
+
+это реальный фикс'
