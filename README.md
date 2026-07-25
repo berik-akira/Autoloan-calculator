@@ -17,3 +17,5 @@ Cлои: domain / dto / service / web
 
 Тесты
 mvn test — что покрыто (доменные тесты, @WebMvcTest, @SpringBootTest)
+
+## TODO: заметка для тренировки git
