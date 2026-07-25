@@ -13,11 +13,7 @@ Spring Boot 3 (Web, Validation)
   JUnit 5, AssertJ, Mockito
 
 Структура проекта
-Кратко про слои: domain / dto / service / web — что за что отвечает
+Cлои: domain / dto / service / web 
 
-Как запустить
-mvn spring-boot:run + на каком порту поднимается
-Пример запроса
-curl/пример JSON-запроса на /api/loans/calculate и пример ответа
 Тесты
 mvn test — что покрыто (доменные тесты, @WebMvcTest, @SpringBootTest)
