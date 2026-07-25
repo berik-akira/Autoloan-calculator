@@ -14,7 +14,7 @@ public record LoanApplicationRequest (
 
         @NotNull(message = "Укажи цену машины")
         @DecimalMin(value = "500000", message = "Цена машины должна быть от 500 000 ₸")
-        @DecimalMax(value = "5", message = "Цена машины слишком большая")
+        @DecimalMax(value = "500000000", message = "Цена машины слишком большая")
         BigDecimal carPrice,
 
         @NotNull(message = "Укажи первоначальный взнос")
