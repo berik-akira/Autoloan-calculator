@@ -29,6 +29,7 @@ public class LoanController {
         this.rateProvider = rateProvider;
         this.calculatorService = calculatorService;
     }
+
     @PostMapping("/calculate")
     public LoanCalculationResponse calculate(@Valid @RequestBody AutoLoanRequest request) {
         BigDecimal rate = rateProvider.getRateFor(request.carModel(), request.termMonths());
@@ -46,7 +47,8 @@ public class LoanController {
 
         return toResponse(loan, schedule);
     }
-    private LoanCalculationResponse toResponse(AutoLoan loan,PaymentSchedule schedule) {
+
+    private LoanCalculationResponse toResponse(AutoLoan loan, PaymentSchedule schedule) {
         List<MonthlyPaymentDto> paymentDtos = new ArrayList<>();
         for (MonthlyPayment payment : schedule.getPayments()) {
             paymentDtos.add(new MonthlyPaymentDto(payment.monthNumber(),
@@ -54,14 +56,14 @@ public class LoanController {
                     payment.principalPart(),
                     payment.interestPart(),
                     payment.remainingBalance()
-                    ));
+            ));
         }
         return new LoanCalculationResponse(
                 loan.carModel()
-                ,loan.loanAmount()
-                ,schedule.firstPayment().totalAmount()
-                ,schedule.totalPayout()
-                ,schedule.totalInterest()
-                ,paymentDtos);
+                , loan.loanAmount()
+                , schedule.firstPayment().totalAmount()
+                , schedule.totalPayout()
+                , schedule.totalInterest()
+                , paymentDtos);
     }
 }

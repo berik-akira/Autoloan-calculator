@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/autoloan
+    username: autoloan
+    password: autoloan
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true

@@ -1,0 +1,49 @@
+package com.example.autoloan.entity;
+
+import jakarta.persistence.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "loan_application")
+public class LoanApplication {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String borrowerName;
+    private BigDecimal carPrice;
+    private BigDecimal downPayment;
+    private Integer termMonths;
+    private BigDecimal interestRate;
+    private BigDecimal monthlyPayment;
+
+    @Enumerated(EnumType.STRING)
+    private LoanApplicationStatus status;
+    private LocalDateTime createdAt;
+    private LocalDateTime scoredAt;
+
+    protected LoanApplication() {
+    }
+    public LoanApplication(String borrowerName, BigDecimal carPrice, BigDecimal downPayment,
+                           Integer termMonths, BigDecimal interestRate, BigDecimal monthlyPayment) {
+        this.borrowerName = borrowerName;
+        this.carPrice = carPrice;
+        this.downPayment = downPayment;
+        this.termMonths = termMonths;
+        this.interestRate = interestRate;
+        this.monthlyPayment = monthlyPayment;
+        this.status = LoanApplicationStatus.NEW;
+        this.createdAt = LocalDateTime.now();
+    }
+    public Long getId() { return id; }
+    public String getBorrowerName() { return borrowerName; }
+    public BigDecimal getCarPrice() { return carPrice; }
+    public BigDecimal getDownPayment() { return downPayment; }
+    public Integer getTermMonths() { return termMonths; }
+    public BigDecimal getInterestRate() { return interestRate; }
+    public BigDecimal getMonthlyPayment() { return monthlyPayment; }
+    public LoanApplicationStatus getStatus() { return status; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getScoredAt() { return scoredAt; }
+}
