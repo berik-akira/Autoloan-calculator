@@ -1,0 +1,1 @@
+ALTER TABLE loan_application ADD COLUMN owner_user_name VARCHAR(255);

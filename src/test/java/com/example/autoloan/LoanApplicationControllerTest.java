@@ -10,7 +10,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import org.springframework.http.HttpStatus;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
 import java.util.List;
@@ -32,9 +32,10 @@ public class LoanApplicationControllerTest {
     LoanApplicationService service;
 
     @Test
-    public void listReturns200WithElements() throws Exception {
+    @WithMockUser(roles = "ADMIN")
+    public void list_returnsOk_withPagedApplications() throws Exception {
         LoanApplication application = new LoanApplication("Berik",new BigDecimal("15000000")
-                ,new BigDecimal("3000000"),60,new BigDecimal("0.18"),new BigDecimal("500000"));
+                ,new BigDecimal("3000000"),"Berik",60,new BigDecimal("0.18"),new BigDecimal("500000"));
         Page<LoanApplication> page = new PageImpl<>(List.of(application));
         when(service.list(any(),any())).thenReturn(page);
 
@@ -43,10 +44,12 @@ public class LoanApplicationControllerTest {
                 .andExpect(jsonPath("$.content").isArray())
                 .andExpect(jsonPath("$.totalElements").value(1));
     }
+
     @Test
-    public void listDoesntFallWhenStatusNotNull() throws Exception {
+    @WithMockUser(roles = "ADMIN")
+    public void list_withStatusFilter_passesStatusToService() throws Exception {
         LoanApplication application = new LoanApplication("Berik",new BigDecimal("15000000")
-                ,new BigDecimal("3000000"),60,new BigDecimal("0.18"),new BigDecimal("500000"));
+                ,new BigDecimal("3000000"),"Berik",60,new BigDecimal("0.18"),new BigDecimal("500000"));
         Page<LoanApplication> page = new PageImpl<>(List.of(application));
         when(service.list(any(),any())).thenReturn(page);
 

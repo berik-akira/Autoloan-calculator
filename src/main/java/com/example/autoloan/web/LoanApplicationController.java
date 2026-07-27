@@ -10,7 +10,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.security.Principal;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/loan-applications")
@@ -22,13 +27,13 @@ public class LoanApplicationController {
     }
 
     @PostMapping
-    public LoanApplication create(@Valid @RequestBody LoanApplicationRequest request) {
-        return service.create(request);
+    public LoanApplication create(@Valid @RequestBody LoanApplicationRequest request, Principal principal) {
+        return service.create(request, principal.getName());
     }
 
     @GetMapping("/{id}")
-    public LoanApplication getById(@PathVariable Long id) {
-        return service.findById(id);
+    public LoanApplication getById(@PathVariable Long id, Authentication authentication) {
+        return service.findById(id,authentication);
     }
 
     @GetMapping

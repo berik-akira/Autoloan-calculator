@@ -5,7 +5,6 @@ import com.example.autoloan.domain.LoanCalculator;
 import com.example.autoloan.domain.PaymentSchedule;
 import com.example.autoloan.domain.PaymentType;
 import org.springframework.stereotype.Service;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

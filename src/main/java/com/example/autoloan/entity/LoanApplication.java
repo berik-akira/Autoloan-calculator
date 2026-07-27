@@ -11,6 +11,7 @@ public class LoanApplication {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String ownerUserName;
     private String borrowerName;
     private BigDecimal carPrice;
     private BigDecimal downPayment;
@@ -25,11 +26,12 @@ public class LoanApplication {
 
     protected LoanApplication() {
     }
-    public LoanApplication(String borrowerName, BigDecimal carPrice, BigDecimal downPayment,
+    public LoanApplication(String borrowerName, BigDecimal carPrice, BigDecimal downPayment,String ownerUserName,
                            Integer termMonths, BigDecimal interestRate, BigDecimal monthlyPayment) {
         this.borrowerName = borrowerName;
         this.carPrice = carPrice;
         this.downPayment = downPayment;
+        this.ownerUserName = ownerUserName;
         this.termMonths = termMonths;
         this.interestRate = interestRate;
         this.monthlyPayment = monthlyPayment;
@@ -40,6 +42,7 @@ public class LoanApplication {
     public String getBorrowerName() { return borrowerName; }
     public BigDecimal getCarPrice() { return carPrice; }
     public BigDecimal getDownPayment() { return downPayment; }
+    public String getOwnerUserName(){return ownerUserName; }
     public Integer getTermMonths() { return termMonths; }
     public BigDecimal getInterestRate() { return interestRate; }
     public BigDecimal getMonthlyPayment() { return monthlyPayment; }
