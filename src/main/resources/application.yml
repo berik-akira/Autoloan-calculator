@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5433/autoloan
-    username: autoloan
-    password: autoloan
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/autoloan}
+    username: ${DB_USERNAME:autoloan}
+    password: ${DB_PASSWORD:autoloan}
   jpa:
     hibernate:
       ddl-auto: validate
