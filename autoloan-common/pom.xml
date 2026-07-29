@@ -10,7 +10,6 @@
         <version>0.1.0-SNAPSHOT</version>
         <relativePath>..</relativePath>
     </parent>
-
     <artifactId>autoloan-common</artifactId>
     <packaging>jar</packaging>
 
