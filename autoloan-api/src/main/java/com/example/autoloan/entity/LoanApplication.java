@@ -18,6 +18,7 @@ public class LoanApplication {
     private Integer termMonths;
     private BigDecimal interestRate;
     private BigDecimal monthlyPayment;
+    private BigDecimal monthlyIncome;
 
     @Enumerated(EnumType.STRING)
     private LoanApplicationStatus status;
@@ -27,7 +28,7 @@ public class LoanApplication {
     protected LoanApplication() {
     }
     public LoanApplication(String borrowerName, BigDecimal carPrice, BigDecimal downPayment,String ownerUserName,
-                           Integer termMonths, BigDecimal interestRate, BigDecimal monthlyPayment) {
+                           Integer termMonths, BigDecimal interestRate, BigDecimal monthlyPayment,BigDecimal monthlyIncome) {
         this.borrowerName = borrowerName;
         this.carPrice = carPrice;
         this.downPayment = downPayment;
@@ -35,6 +36,7 @@ public class LoanApplication {
         this.termMonths = termMonths;
         this.interestRate = interestRate;
         this.monthlyPayment = monthlyPayment;
+        this.monthlyIncome = monthlyIncome;
         this.status = LoanApplicationStatus.NEW;
         this.createdAt = LocalDateTime.now();
     }
@@ -46,6 +48,7 @@ public class LoanApplication {
     public Integer getTermMonths() { return termMonths; }
     public BigDecimal getInterestRate() { return interestRate; }
     public BigDecimal getMonthlyPayment() { return monthlyPayment; }
+    public BigDecimal getMonthlyIncome() {return monthlyIncome;}
     public LoanApplicationStatus getStatus() { return status; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getScoredAt() { return scoredAt; }

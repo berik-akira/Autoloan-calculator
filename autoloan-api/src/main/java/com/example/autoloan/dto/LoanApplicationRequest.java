@@ -1,6 +1,5 @@
 package com.example.autoloan.dto;
 
-import com.example.autoloan.domain.PaymentType;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
@@ -26,10 +25,13 @@ public record LoanApplicationRequest (
         @Max(value = 84, message = "Срок не может быть больше 84 месяцев")
         Integer termMonths,
 
+        @NotNull
+        @DecimalMin(value = "0", message = "Не может быть ниже нуля")
+        BigDecimal monthlyIncome,
+
         @NotNull(message = "Укажи процентную ставку")
         @DecimalMin(value = "0", message = "Ставка не может быть отрицательной")
         @DecimalMax(value = "0.5", message = "Ставка не может быть больше 50%")
-        BigDecimal interestRate) {
-}
+        BigDecimal interestRate){}
 
 

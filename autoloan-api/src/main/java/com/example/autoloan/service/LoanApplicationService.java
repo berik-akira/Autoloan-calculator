@@ -37,7 +37,8 @@ public class LoanApplicationService {
                 ,ownerUserName,
                 request.termMonths(),
                 request.interestRate(),
-                monthlyPayment);
+                monthlyPayment,
+                request.monthlyIncome());
         return repository.save(application);
     }
     public LoanApplication findById(Long id, Authentication authentication) {

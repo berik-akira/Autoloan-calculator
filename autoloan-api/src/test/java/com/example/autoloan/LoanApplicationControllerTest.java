@@ -35,7 +35,7 @@ public class LoanApplicationControllerTest {
     @WithMockUser(roles = "ADMIN")
     public void list_returnsOk_withPagedApplications() throws Exception {
         LoanApplication application = new LoanApplication("Berik",new BigDecimal("15000000")
-                ,new BigDecimal("3000000"),"Berik",60,new BigDecimal("0.18"),new BigDecimal("500000"));
+                ,new BigDecimal("3000000"),"Berik",60,new BigDecimal("0.18"),new BigDecimal("500000"),new BigDecimal("300000"));
         Page<LoanApplication> page = new PageImpl<>(List.of(application));
         when(service.list(any(),any())).thenReturn(page);
 
@@ -49,7 +49,7 @@ public class LoanApplicationControllerTest {
     @WithMockUser(roles = "ADMIN")
     public void list_withStatusFilter_passesStatusToService() throws Exception {
         LoanApplication application = new LoanApplication("Berik",new BigDecimal("15000000")
-                ,new BigDecimal("3000000"),"Berik",60,new BigDecimal("0.18"),new BigDecimal("500000"));
+                ,new BigDecimal("3000000"),"Berik",60,new BigDecimal("0.18"),new BigDecimal("500000"),new BigDecimal("300000"));
         Page<LoanApplication> page = new PageImpl<>(List.of(application));
         when(service.list(any(),any())).thenReturn(page);
 

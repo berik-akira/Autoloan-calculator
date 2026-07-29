@@ -41,7 +41,7 @@ public class LoanApplicationSecurityTest {
     @WithMockUser(roles = "ADMIN")
     public void getById_returnsOk_whenRequestIsAuthorized() throws Exception {
         LoanApplication application = new LoanApplication("Berik",new BigDecimal("15000000")
-                ,new BigDecimal("3000000"),"Berik",60,new BigDecimal("0.18"),new BigDecimal("500000"));
+                ,new BigDecimal("3000000"),"Berik",60,new BigDecimal("0.18"),new BigDecimal("500000"),new BigDecimal("300000"));
         when(service.findById(any(),any())).thenReturn(application);
         mockMvc.perform(get("/api/loan-applications/99")).andExpect(status().isOk());
     }
