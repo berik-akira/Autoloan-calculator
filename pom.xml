@@ -16,8 +16,8 @@
     <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
      <modules>
-         <!--<module>autoloan-common</module>-->
+         <module>autoloan-common</module>
          <module>autoloan-api</module>
-         <!--<module>autoloan-scoring</module>-->
+         <module>autoloan-scoring</module>
      </modules>
 </project>
