@@ -52,4 +52,8 @@ public class LoanApplication {
     public LoanApplicationStatus getStatus() { return status; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getScoredAt() { return scoredAt; }
+    public void markScored(LoanApplicationStatus status) {
+        this.status = status;
+        this.scoredAt = LocalDateTime.now();
+    }
 }
