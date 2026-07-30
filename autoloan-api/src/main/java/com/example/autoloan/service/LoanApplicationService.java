@@ -7,9 +7,11 @@ import com.example.autoloan.domain.PaymentSchedule;
 import com.example.autoloan.domain.PaymentType;
 import com.example.autoloan.dto.LoanApplicationRequest;
 import com.example.autoloan.entity.LoanApplicationStatus;
+import com.example.autoloan.event.LoanApplicationCreatedEvent;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
@@ -17,12 +19,16 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class LoanApplicationService {
+    private static final String LOAN_APPLICATIONS_TOPIC = "loan-applications";
     private final LoanApplicationRepository repository;
     private final AnnuityCalculator calculator;
+    private final KafkaTemplate<String, LoanApplicationCreatedEvent> kafkaTemplate;
 
-    public LoanApplicationService(LoanApplicationRepository repository,AnnuityCalculator calculator) {
+    public LoanApplicationService(LoanApplicationRepository repository, AnnuityCalculator calculator, KafkaTemplate<String
+            , LoanApplicationCreatedEvent> kafkaTemplate) {
         this.repository = repository;
         this.calculator = calculator;
+        this.kafkaTemplate = kafkaTemplate;
     }
 
     public LoanApplication create(LoanApplicationRequest request,String ownerUserName) {
@@ -39,7 +45,10 @@ public class LoanApplicationService {
                 request.interestRate(),
                 monthlyPayment,
                 request.monthlyIncome());
-        return repository.save(application);
+        LoanApplication saved = repository.save(application);
+        LoanApplicationCreatedEvent event = new LoanApplicationCreatedEvent(saved.getId(), saved.getMonthlyPayment(),saved.getMonthlyIncome());
+        kafkaTemplate.send(LOAN_APPLICATIONS_TOPIC,event);
+        return saved;
     }
     public LoanApplication findById(Long id, Authentication authentication) {
        var found = repository.findById(id).orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Заявка не найдена"));
