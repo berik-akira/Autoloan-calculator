@@ -21,18 +21,11 @@ public class SecurityConfig {
     }
 
     @Bean
-    public InMemoryUserDetailsManager detailsManager (PasswordEncoder encoder){
-        UserDetails user = User.withUsername("user").password(encoder.encode("userpass")).roles("USER").build();
-
-        UserDetails admin = User.withUsername("ADMIN").password(encoder.encode("adminpass")).roles("ADMIN").build();
-
-        return new InMemoryUserDetailsManager(user,admin);
-    }
-    @Bean
     public SecurityFilterChain filterChain(HttpSecurity security)throws Exception{
         security.csrf(csrf-> csrf.disable())
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(auth-> auth
+                        .requestMatchers(HttpMethod.POST,"/api/auth/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/loan-applications").authenticated()
                         .requestMatchers(HttpMethod.GET,"/api/loan-applications").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET,"/api/loan-applications/**").authenticated()
